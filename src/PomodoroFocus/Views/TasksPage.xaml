@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="PomodoroFocus.Views.TasksPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid MaxWidth="760" HorizontalAlignment="Stretch">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="任务清单" Style="{StaticResource PageTitleText}" />
+
+        <!-- 新建任务 -->
+        <Border Grid.Row="1" Style="{StaticResource CardBorder}" Margin="0,0,0,14">
+            <Grid ColumnSpacing="10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="130" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBox Grid.Column="0" x:Name="TitleBox" PlaceholderText="想专注完成什么任务？"
+                         KeyDown="TitleBox_KeyDown" />
+                <NumberBox Grid.Column="1" x:Name="EstimateBox" Header="预估番茄数"
+                           Minimum="1" Maximum="20" SpinButtonPlacementMode="Compact"
+                           Value="1" LargeChange="1" SmallChange="1" />
+                <Button Grid.Column="2" VerticalAlignment="Bottom" Height="40"
+                        Style="{ThemeResource AccentButtonStyle}"
+                        Click="Add_Click">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <FontIcon Glyph="&#xE710;" />
+                        <TextBlock Text="添加" />
+                    </StackPanel>
+                </Button>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="2">
+            <ListView x:Name="TaskList" ItemsSource="{Binding Tasks.Tasks}"
+                      SelectionMode="None" IsItemClickEnabled="False">
+                <ListView.ItemContainerStyle>
+                    <Style TargetType="ListViewItem">
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                        <Setter Property="Margin" Value="0,4" />
+                    </Style>
+                </ListView.ItemContainerStyle>
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource CardBorder}" Padding="14,12">
+                            <Grid ColumnSpacing="10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <RadioButton Grid.Column="0" GroupName="CurrentTask"
+                                             VerticalAlignment="Center"
+                                             Loaded="Radio_Loaded"
+                                             Checked="Radio_Checked" Tag="{Binding Id}"
+                                             ToolTipService.ToolTip="设为当前计时任务" />
+
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="3">
+                                    <TextBlock Text="{Binding Title}" FontSize="16" FontWeight="SemiBold"
+                                               TextWrapping="Wrap"
+                                               Opacity="{Binding IsDone, Converter={StaticResource BoolToOpacity}, ConverterParameter=0.45}" />
+                                    <StackPanel Orientation="Horizontal" Spacing="12">
+                                        <TextBlock FontSize="12"
+                                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}">
+                                            <Run Text="番茄 "/><Run Text="{Binding CompletedPomodoros, Mode=OneWay}" />
+                                            <Run Text=" / 预估 "/><Run Text="{Binding EstimatedPomodoros, Mode=OneWay}" />
+                                        </TextBlock>
+                                        <TextBlock Text="已完成" FontSize="12"
+                                                   Foreground="{StaticResource LongBreakBrush}"
+                                                   Visibility="{Binding IsDone, Converter={StaticResource BoolToVis}}" />
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="4"
+                                            VerticalAlignment="Center">
+                                    <Button Click="Done_Click" Tag="{Binding Id}"
+                                            ToolTipService.ToolTip="标记完成/未完成" Padding="8">
+                                        <FontIcon Glyph="&#xE73E;" />
+                                    </Button>
+                                    <Button Click="Edit_Click" Tag="{Binding Id}"
+                                            ToolTipService.ToolTip="编辑" Padding="8">
+                                        <FontIcon Glyph="&#xE70F;" />
+                                    </Button>
+                                    <Button Click="Delete_Click" Tag="{Binding Id}"
+                                            ToolTipService.ToolTip="删除" Padding="8">
+                                        <FontIcon Glyph="&#xE74D;" />
+                                    </Button>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="10"
+                        Visibility="{Binding Tasks.HasTasks, Converter={StaticResource BoolToVis}, ConverterParameter=Invert}">
+                <FontIcon Glyph="&#xE9D9;" FontSize="44"
+                          Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                <TextBlock Text="还没有任务，先添加一个吧"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Page>

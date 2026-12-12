@@ -1,3 +1,6 @@
+<img width="1069" height="715" alt="屏幕截图 2026-12-12 202518" src="https://github.com/user-attachments/assets/206074ae-f300-4eae-80e9-906a4509b235" />
+<img width="1077" height="722" alt="屏幕截图 2026-12-12 202512" src="https://github.com/user-attachments/assets/81c7be49-d2ea-4659-b6e0-c56940e54686" />
+
 # 专注番茄钟 PomodoroFocus
 
 一款基于 **C# / WinUI 3（Windows App SDK 2.7）+ .NET 10** 的功能丰富的番茄工作法桌面计时器。
